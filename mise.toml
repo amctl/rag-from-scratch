@@ -1,0 +1,25 @@
+# Starter mise configuration — uncomment a stack or run `mise use <tool>@<version>`
+
+[tools]
+uv = "latest"
+python = "3.13"
+
+[tasks.install]
+description = "Install project dependencies"
+run = "uv sync"
+
+[tasks.test]
+description = "Run non-interactive test suite"
+run = "uv run pytest"
+
+[tasks.lint]
+description = "Run linter"
+run = "uv run ruff check ."
+
+[tasks.fmt]
+description = "Check formatting"
+run = "uv run ruff format --check ."
+
+[tasks.check]
+description = "Run lint and test gates"
+depends = ["lint", "test"]
